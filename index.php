@@ -1,5 +1,14 @@
+<?php
+require_once __DIR__ . '/config/session.php';
+
+if (empty($_SESSION['contact_csrf_token'])) {
+  $_SESSION['contact_csrf_token'] = bin2hex(random_bytes(32));
+}
+
+$contactCsrfToken = $_SESSION['contact_csrf_token'];
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="utf-8">
@@ -346,15 +355,6 @@
 
     </section><!-- /Services Section -->
 
-
-    <!-- Bloque de Anuncio (AdSense) -->
-    <section class="adsense-section container my-4">
-      <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-client="ca-pub-1104357063283100"
-        data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
-      <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </section>
 
     <!-- Work Process Section -->
     <section id="work-process" class="work-process section">
@@ -822,26 +822,29 @@
           <div class="col-lg-7">
             <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up"
               data-aos-delay="200">
+              <input type="hidden" name="csrf_token"
+                value="<?= htmlspecialchars($contactCsrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
               <div class="row gy-4">
 
                 <div class="col-md-6">
                   <label for="name-field" class="pb-2">Nombre</label>
-                  <input type="text" name="name" id="name-field" class="form-control" required="">
+                  <input type="text" name="name" id="name-field" class="form-control" maxlength="100" required="">
                 </div>
 
                 <div class="col-md-6">
                   <label for="email-field" class="pb-2">Email</label>
-                  <input type="email" class="form-control" name="email" id="email-field" required="">
+                  <input type="email" class="form-control" name="email" id="email-field" maxlength="254" required="">
                 </div>
 
                 <div class="col-md-12">
                   <label for="subject-field" class="pb-2">Asunto</label>
-                  <input type="text" class="form-control" name="subject" id="subject-field" required="">
+                  <input type="text" class="form-control" name="subject" id="subject-field" maxlength="150" required="">
                 </div>
 
                 <div class="col-md-12">
                   <label for="message-field" class="pb-2">Mensaje</label>
-                  <textarea class="form-control" name="message" rows="10" id="message-field" required=""></textarea>
+                  <textarea class="form-control" name="message" rows="10" id="message-field" maxlength="10000"
+                    required=""></textarea>
                 </div>
 
                 <div class="col-md-12 text-center">
