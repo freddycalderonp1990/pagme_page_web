@@ -197,7 +197,8 @@ h6 {
   margin-right: 8px;
 }
 
-.header .logo h1 {
+.header .logo h1,
+.header .logo .sitename {
   font-size: 30px;
   margin: 0;
   font-weight: 500;
@@ -3704,4 +3705,103 @@ section,
 
 .buy-btn:hover {
   background: #fdd835;
+}
+
+/*--------------------------------------------------------------
+# PagMe usability refinements
+--------------------------------------------------------------*/
+.mobile-nav-toggle {
+  border: 0;
+  background: transparent;
+  padding: 8px;
+}
+
+.hero .col-lg-6 > .d-flex {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero .btn-get-started i {
+  margin-right: 8px;
+}
+
+.pagme-benefits {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+}
+
+.pagme-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pagme-benefits i {
+  color: var(--accent-color);
+  flex: 0 0 auto;
+  margin-top: 4px;
+}
+
+.skills .content > .btn-get-started {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 50px;
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  font-weight: 600;
+}
+
+.skills .content > .btn-get-started:hover,
+.skills .content > .btn-get-started:focus-visible {
+  color: var(--contrast-color);
+  background: #125e32;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .hero .col-lg-6 > .d-flex {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero .btn-get-started,
+  .hero .btn-watch-video {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .hero .btn-watch-video i {
+    color: var(--accent-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
