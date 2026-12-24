@@ -27,13 +27,21 @@
    */
   const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
 
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
+  function toggleMobileNav() {
+    const isActive = document.body.classList.toggle('mobile-nav-active');
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
+    mobileNavToggleBtn.setAttribute('aria-expanded', String(isActive));
+    mobileNavToggleBtn.setAttribute('aria-label', isActive ? 'Cerrar menú' : 'Abrir menú');
   }
   if (mobileNavToggleBtn) {
-    mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
+    mobileNavToggleBtn.addEventListener('click', toggleMobileNav);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.body.classList.contains('mobile-nav-active')) {
+        toggleMobileNav();
+        mobileNavToggleBtn.focus();
+      }
+    });
   }
 
   /**
@@ -41,8 +49,8 @@
    */
   document.querySelectorAll('#navmenu a').forEach(navmenu => {
     navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
+      if (document.querySelector('.mobile-nav-active') && mobileNavToggleBtn) {
+        toggleMobileNav();
       }
     });
 
@@ -80,13 +88,15 @@
       window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
     }
   }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
+  if (scrollTop) {
+    scrollTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
     });
-  });
+  }
 
   window.addEventListener('load', toggleScrollTop);
   document.addEventListener('scroll', toggleScrollTop);
@@ -99,7 +109,8 @@
       duration: 600,
       easing: 'ease-in-out',
       once: true,
-      mirror: false
+      mirror: false,
+      disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
     });
   }
   window.addEventListener('load', aosInit);
@@ -120,6 +131,10 @@
         swiperElement.querySelector(".swiper-config").innerHTML.trim()
       );
 
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        config.autoplay = false;
+      }
+
       if (swiperElement.classList.contains("swiper-tab")) {
         initSwiperWithCustomPagination(swiperElement, config);
       } else {
@@ -133,11 +148,67 @@
   /**
    * Frequently Asked Questions Toggle
    */
-  document.querySelectorAll('.faq-item h3, .faq-item .faq-toggle').forEach((faqItem) => {
-    faqItem.addEventListener('click', () => {
-      faqItem.parentNode.classList.toggle('faq-active');
+  document.querySelectorAll('.faq-item').forEach((faqItem, index) => {
+    const heading = faqItem.querySelector('h3');
+    const content = faqItem.querySelector('.faq-content');
+    const toggle = faqItem.querySelector('.faq-toggle');
+
+    if (!heading) return;
+
+    if (content && !content.id) {
+      content.id = `faq-content-${index + 1}`;
+    }
+
+    heading.setAttribute('role', 'button');
+    heading.setAttribute('tabindex', '0');
+    heading.setAttribute('aria-expanded', String(faqItem.classList.contains('faq-active')));
+    if (content) {
+      heading.setAttribute('aria-controls', content.id);
+    }
+
+    const toggleFaqItem = () => {
+      const isActive = faqItem.classList.toggle('faq-active');
+      heading.setAttribute('aria-expanded', String(isActive));
+    };
+
+    heading.addEventListener('click', toggleFaqItem);
+    heading.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleFaqItem();
+      }
     });
+
+    if (toggle) {
+      toggle.setAttribute('aria-hidden', 'true');
+      toggle.addEventListener('click', toggleFaqItem);
+    }
   });
+
+  /**
+   * Open the WhatsApp contact form without relying on inline JavaScript.
+   */
+  const whatsappForm = document.querySelector('#whatsappForm');
+  if (whatsappForm) {
+    const messageInput = whatsappForm.querySelector('#mensaje');
+    if (messageInput) {
+      messageInput.addEventListener('input', () => messageInput.setCustomValidity(''));
+      whatsappForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const message = messageInput.value.trim();
+
+        if (!message) {
+          messageInput.setCustomValidity('Escribe un mensaje antes de continuar.');
+          messageInput.reportValidity();
+          return;
+        }
+
+        messageInput.setCustomValidity('');
+        const url = `https://wa.me/593988500896?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    }
+  }
 
   /**
    * Animate the skills items on reveal

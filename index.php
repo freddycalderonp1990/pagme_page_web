@@ -13,20 +13,42 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>UnderPro PagMe</title>
-
-
+  <title>PagMe | Control de préstamos, cobros y pagos</title>
   <meta name="description"
-    content="PagMe es una aplicación móvil y web para registrar préstamos, cobros y pagos de manera rápida y segura. Controla tus finanzas personales o de tu negocio fácilmente, sin ser un banco ni intermediario.">
-  <meta name="keywords"
-    content="app de préstamos, registro de préstamos, control de cobros, app para préstamos, app de finanzas, control de pagos, aplicación de cobros, registro de deudas, finanzas personales, gestión de préstamos, PagMe Ecuador, app de control financiero, préstamos y cobros, app para negocios pequeños, app registro de deudas">
-  <meta property="og:title" content="PagMe - App para registro de préstamos y cobros">
+    content="Registra préstamos, cobros y pagos desde una sola app. Organiza las cuentas de tu negocio con PagMe y descarga la aplicación para Android.">
+  <link rel="canonical" href="https://underpropagme.xyz/">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:site_name" content="PagMe">
+  <meta property="og:title" content="PagMe | Control de préstamos, cobros y pagos">
   <meta property="og:description"
-    content="Lleva el control de préstamos, cobros y pagos fácilmente con PagMe. Tu app para gestionar finanzas personales y de negocio.">
+    content="Registra préstamos, cobros y pagos desde una sola app. Organiza las cuentas de tu negocio con PagMe.">
   <meta property="og:image" content="https://underpropagme.xyz/assets/img/hero-img.png">
+  <meta property="og:image:alt" content="Ilustración de PagMe para organizar préstamos y cobros">
   <meta property="og:url" content="https://underpropagme.xyz/">
+  <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-
+  <meta name="twitter:title" content="PagMe | Control de préstamos, cobros y pagos">
+  <meta name="twitter:description"
+    content="Registra préstamos, cobros y pagos desde una sola app. Conoce PagMe y descárgala para Android.">
+  <meta name="twitter:image" content="https://underpropagme.xyz/assets/img/hero-img.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": "https://underpropagme.xyz/#pagme",
+      "name": "PagMe",
+      "url": "https://underpropagme.xyz/",
+      "description": "Aplicación para registrar préstamos, cobros y pagos.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=underpro.ecuador.pagme_underpro",
+      "publisher": {
+        "@type": "Organization",
+        "name": "UnderPro",
+        "url": "https://underpropagme.xyz/"
+      }
+    }
+  </script>
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
@@ -36,7 +58,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Jost:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
@@ -69,26 +91,26 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
-      <a href="index.php" class="logo d-flex align-items-center me-auto">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.webp" alt=""> -->
-        <h1 class="sitename">UnderPro</h1>
+      <a href="index.php" class="logo d-flex align-items-center me-auto" aria-label="PagMe, inicio">
+        <span class="sitename">PagMe</span>
       </a>
 
-      <nav id="navmenu" class="navmenu">
+      <nav id="navmenu" class="navmenu" aria-label="Navegación principal">
         <ul>
           <li><a href="#hero" class="active">Inicio</a></li>
-          <li><a href="#about">Acerca de</a></li>
-          <li><a href="#services">Servicios</a></li>
-          <li><a href="#pricing">Precios</a></li>
-          <li><a href="#faq-2">FAQ</a></li>
-          <li><a href="#contact">Contactos</a></li>
+          <li><a href="#about">Conoce PagMe</a></li>
+          <li><a href="#services">Funciones</a></li>
+          <li><a href="#pricing">Planes</a></li>
+          <li><a href="#faq-2">Preguntas</a></li>
+          <li><a href="#contact">Contacto</a></li>
           <li><a href="politica-privacidad.html">Política de Privacidad</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        <button class="mobile-nav-toggle d-xl-none bi bi-list" type="button" aria-label="Abrir menú"
+          aria-controls="navmenu" aria-expanded="false"></button>
       </nav>
 
-      <a class="btn-getstarted" href="#about">PagMe</a>
+      <a class="btn-getstarted" href="https://play.google.com/store/apps/details?id=underpro.ecuador.pagme_underpro"
+        target="_blank" rel="noopener noreferrer">Descargar</a>
 
     </div>
   </header>
@@ -101,21 +123,23 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
       <div class="container">
         <div class="row gy-4">
           <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center" data-aos="zoom-out">
-            <h1>Mejores soluciones para su negocio</h1>
-            <p>Somos UnderPro, un equipo de diseñadores y desarrolladores talentosos enfocados en crear aplicaciones
-              móviles modernas, rápidas y seguras. Combinamos diseño intuitivo con tecnologías como Bootstrap y
-              frameworks multiplataforma para ofrecer experiencias digitales que conectan a los usuarios con soluciones
-              prácticas e innovadoras. Con proyectos como PagMe, una app para registrar préstamos, demostramos nuestro
-              compromiso con la calidad y la innovación en el desarrollo móvil.</p>
+            <h1>Controla préstamos, cobros y pagos con PagMe</h1>
+            <p>Registra los movimientos de tu negocio desde una sola aplicación y mantén tus cuentas más organizadas.</p>
             <div class="d-flex">
-              <a href="#about" class="btn-get-started">PagMe</a>
+              <a href="https://play.google.com/store/apps/details?id=underpro.ecuador.pagme_underpro"
+                class="btn-get-started" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-google-play" aria-hidden="true"></i> Descargar PagMe
+              </a>
               <a href="https://www.youtube.com/watch?v=IglmKH6_rB4&list=PLY9us4vySZqABcXNkXA4_iJHv9YVXPpg3&index=2"
-                class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Ver
-                  Video</span></a>
+                class="glightbox btn-watch-video d-flex align-items-center" aria-label="Ver video de PagMe">
+                <i class="bi bi-play-circle" aria-hidden="true"></i><span>Ver cómo funciona</span>
+              </a>
             </div>
           </div>
           <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="200">
-            <img src="assets/img/hero-img.png" class="img-fluid animated" alt="">
+            <img src="assets/img/optimized/hero-pagme.webp" class="img-fluid animated"
+              alt="Ilustración de PagMe para organizar préstamos y cobros" width="900" height="900"
+              fetchpriority="high" decoding="async">
           </div>
         </div>
       </div>
@@ -128,7 +152,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Sobre Nosotros</h2>
+          <h2>¿Qué es PagMe?</h2>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -137,27 +161,24 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
           <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
             <p>
-              En UnderPro transformamos ideas en soluciones digitales de alto impacto. Somos un equipo especializado en
-              el diseño y desarrollo de aplicaciones móviles, enfocados en crear productos modernos, rápidos y fáciles
-              de usar. Nuestra misión es brindar experiencias que combinen tecnología, creatividad y funcionalidad,
-              siempre adaptadas a las necesidades de cada cliente.
+              PagMe es una aplicación móvil para registrar préstamos, cobros y pagos de tu actividad personal o negocio.
+              Su objetivo es ayudarte a tener esa información organizada y disponible desde un solo lugar.
             </p>
             <ul>
-              <li><i class="bi bi-check2-circle"></i> <span> Innovación constante: utilizamos frameworks y herramientas
-                  de última generación como Bootstrap y multiplataforma..</span></li>
-              <li><i class="bi bi-check2-circle"></i> <span>Diseño atractivo y funcional: interfaces modernas que
-                  conquistan a los usuarios.</span></li>
-              <li><i class="bi bi-check2-circle"></i> <span>Experiencia comprobada: con proyectos como PagMe,
-                  demostramos nuestro compromiso con la calidad y la seguridad.</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span>Registra préstamos y movimientos de pago.</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span>Consulta la información desde tu teléfono o tablet.</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span>PagMe es una herramienta administrativa; no presta dinero ni
+                  funciona como entidad financiera.</span></li>
             </ul>
           </div>
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <p> Diseñamos y desarrollamos apps intuitivas, rápidas y seguras que potencian tu negocio. Utilizamos lo
-              mejor en tecnología, combinando Bootstrap, frameworks multiplataforma y soluciones de vanguardia, lo que
-              garantiza que cada producto sea moderno, escalable y altamente funcional. </p>
+            <p>Empieza con el periodo de prueba disponible y conoce las herramientas de PagMe para llevar el registro de
+              tus cuentas. Los detalles de los planes están disponibles más abajo.</p>
             <a href="https://play.google.com/store/apps/details?id=underpro.ecuador.pagme_underpro"
-              class="read-more"><span>PagMe</span><i class="bi bi-arrow-right"></i></a>
+              class="read-more" target="_blank" rel="noopener noreferrer">
+              <span>Descargar en Google Play</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
           </div>
 
         </div>
@@ -176,39 +197,38 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
           <div class="col-lg-7 d-flex flex-column justify-content-center order-2 order-lg-1">
 
             <div class="content px-xl-5" data-aos="fade-up" data-aos-delay="100">
-              <h3><span></span><strong>¿Por Qué Elegirnos?</strong></h3>
+              <h3><span></span><strong>¿Por qué elegir PagMe?</strong></h3>
               <p>
-                En UnderPro nos especializamos en el desarrollo móvil y en crear experiencias digitales que conectan con
-                las personas. Apostamos por la innovación, el diseño atractivo y la mejor tecnología, para ofrecer
-                soluciones que marcan la diferencia. </p>
+                Lleva el registro de tus operaciones con una aplicación pensada para que consultar préstamos y cobros
+                sea más sencillo.
+              </p>
             </div>
 
             <div class="faq-container px-xl-5" data-aos="fade-up" data-aos-delay="200">
 
               <div class="faq-item faq-active">
 
-                <h3><span>01</span> Tecnología de Vanguardia</h3>
+                <h3><span>01</span> Registros en un solo lugar</h3>
                 <div class="faq-content">
-                  <p>Usamos las herramientas más modernas: Bootstrap, frameworks multiplataforma y servicios en la nube,
-                    lo que asegura aplicaciones rápidas, seguras y escalables.</p>
+                  <p>Registra préstamos, cobros y pagos en PagMe para consultar la información cuando la necesites.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3><span>02</span> Diseño Intuitivo y Atractivo</h3>
+                <h3><span>02</span> Seguimiento de tus movimientos</h3>
                 <div class="faq-content">
-                  <p> Cada interfaz que desarrollamos está pensada para ser simple, elegante y funcional, mejorando la
-                    experiencia de tus clientes.</p>
+                  <p>Consulta los cobros y pagos registrados para tener una referencia clara de los movimientos de tu
+                    actividad.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3><span>03</span> Compromiso con la Calidad</h3>
+                <h3><span>03</span> Ayuda cuando la necesites</h3>
                 <div class="faq-content">
-                  <p>Acompañamos a nuestros clientes en todo el proceso, garantizando que cada proyecto cumpla con los
-                    más altos estándares de innovación y usabilidad.</p>
+                  <p>Si tienes una consulta sobre tu cuenta, puedes escribir al equipo de PagMe por
+                    <a href="https://wa.me/593988500896" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
@@ -218,7 +238,9 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
           </div>
 
           <div class="col-lg-5 order-1 order-lg-2 why-us-img">
-            <img src="assets/img/why-us.png" class="img-fluid" alt="" data-aos="zoom-in" data-aos-delay="100">
+            <img src="assets/img/optimized/why-pagme.webp" class="img-fluid"
+              alt="Ilustración sobre organización y seguimiento de movimientos" width="900" height="900"
+              loading="lazy" decoding="async" data-aos="zoom-in" data-aos-delay="100">
           </div>
         </div>
 
@@ -234,64 +256,27 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
         <div class="row">
 
           <div class="col-lg-6 d-flex align-items-center">
-            <img src="assets/img/illustration/illustration-10.webp" class="img-fluid" alt="">
+            <img src="assets/img/optimized/registro-pagme.webp" class="img-fluid"
+              alt="Ilustración de una persona revisando información de su negocio" width="900" height="600"
+              loading="lazy" decoding="async">
           </div>
 
           <div class="col-lg-6 pt-4 pt-lg-0 content">
 
-            <h3>Nuestras Habilidades</h3>
+            <h3>Una forma práctica de organizar tus cuentas</h3>
             <p class="fst-italic">
-              En UnderPro dominamos las principales tecnologías para el desarrollo móvil y web, lo que nos permite crear
-              soluciones rápidas, seguras y escalables.
+              PagMe reúne herramientas para llevar el control de préstamos y consultar los movimientos relacionados con
+              tu actividad.
             </p>
 
-            <div class="skills-content skills-animation">
-
-              <div class="progress">
-                <span class="skill"><span>FLUTTER</span> <i class="val">100%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0"
-                    aria-valuemax="100"></div>
-                </div>
-              </div><!-- End Skills Item -->
-
-              <div class="progress">
-                <span class="skill"><span>APIs REST</span> <i class="val">95%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
-                  </div>
-                </div>
-              </div><!-- End Skills Item -->
-
-              <div class="progress">
-                <span class="skill"><span>JavaScript</span> <i class="val">85%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
-                  </div>
-                </div>
-              </div><!-- End Skills Item -->
-
-              <div class="progress">
-                <span class="skill"><span>PHP/MySQL</span> <i class="val">95%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
-                  </div>
-                </div>
-              </div><!-- End Skills Item -->
-
-
-              <div class="progress">
-                <span class="skill"><span>Bootstrap/CSS</span> <i class="val">90%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
-                  </div>
-                </div>
-              </div><!-- End Skills Item -->
-
-
-
-
-            </div>
+            <ul class="pagme-benefits">
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Registra préstamos y pagos.</li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Consulta tus movimientos y reportes.</li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Accede desde un teléfono o una tablet.</li>
+            </ul>
+            <a class="btn-get-started"
+              href="https://play.google.com/store/apps/details?id=underpro.ecuador.pagme_underpro"
+              target="_blank" rel="noopener noreferrer">Conocer PagMe en Google Play</a>
 
           </div>
         </div>
@@ -305,9 +290,8 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Nuestros Servicios</h2>
-        <p>En UnderPro ofrecemos soluciones digitales que combinan diseño atractivo, desarrollo ágil y tecnología de
-          vanguardia.</p>
+        <h2>Funciones para organizar tus cuentas</h2>
+        <p>Registra la información de préstamos, cobros y pagos de tu actividad desde PagMe.</p>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -317,35 +301,32 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
           <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
             <div class="service-item position-relative">
               <div class="icon"><i class="bi bi-activity icon"></i></div>
-              <h4><a href="" class="stretched-link">Desarrollo de Aplicaciones Móviles</a></h4>
-              <p>Creamos apps multiplataforma con Flutter, rápidas, seguras y fáciles de usar, disponibles tanto en
-                Android como en iOS.</p>
+              <h4>Registro de préstamos</h4>
+              <p>Guarda la información de tus préstamos y consulta tus registros desde la aplicación.</p>
             </div>
           </div><!-- End Service Item -->
 
           <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
             <div class="service-item position-relative">
               <div class="icon"><i class="bi bi-bounding-box-circles icon"></i></div>
-              <h4><a href="" class="stretched-link">Desarrollo Web y Backend</a></h4>
-              <p>Diseñamos sistemas robustos con PHP, MySQL y Node.js, adaptados a las necesidades de cada negocio.</p>
+              <h4>Control de cobros y pagos</h4>
+              <p>Organiza los movimientos relacionados con tus cobros y pagos en un solo lugar.</p>
             </div>
           </div><!-- End Service Item -->
 
           <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
             <div class="service-item position-relative">
               <div class="icon"><i class="bi bi-calendar4-week icon"></i></div>
-              <h4><a href="" class="stretched-link">Diseño UI/UX Moderno</a></h4>
-              <p>Construimos interfaces intuitivas y atractivas que mejoran la experiencia del usuario y refuerzan la
-                identidad de tu marca.</p>
+              <h4>Consultas y reportes</h4>
+              <p>Revisa la información y los reportes disponibles para dar seguimiento a tu actividad.</p>
             </div>
           </div><!-- End Service Item -->
 
           <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="400">
             <div class="service-item position-relative">
               <div class="icon"><i class="bi bi-broadcast icon"></i></div>
-              <h4><a href="" class="stretched-link">Integración de APIs y Servicios</a></h4>
-              <p>Conectamos tus aplicaciones con APIs externas, pasarelas de pago y servicios en la nube, garantizando
-                escalabilidad y seguridad.</p>
+              <h4>Acceso desde tus dispositivos</h4>
+              <p>Consulta tu cuenta desde un teléfono o tablet e inicia sesión con tus credenciales.</p>
             </div>
           </div><!-- End Service Item -->
 
@@ -361,9 +342,8 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Proceso de trabajo</h2>
-        <p>En UnderPro seguimos un proceso ágil y transparente para asegurar que cada proyecto cumpla con los más altos
-          estándares de calidad.</p>
+        <h2>Empieza a usar PagMe</h2>
+        <p>Descarga la aplicación y comienza a organizar los registros de tu actividad.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -373,25 +353,25 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
             <div class="steps-item">
               <div class="steps-image">
-                <img src="assets/img/steps/steps-1.webp" alt="Step 1" class="img-fluid" loading="lazy">
+                <img src="assets/img/optimized/guia-pagme-1.webp" alt="" class="img-fluid" width="900" height="600"
+                  loading="lazy" decoding="async">
               </div>
               <div class="steps-content">
                 <div class="steps-number">01</div>
-                <h3>Descubrimiento &amp; Planificación</h3>
-                <p>Analizamos tus necesidades, definimos los objetivos del proyecto y diseñamos una estrategia clara
-                  para alcanzar los mejores resultados.</p>
+                <h3>Descarga la aplicación</h3>
+                <p>Encuentra PagMe en Google Play e instálala en tu dispositivo Android.</p>
                 <div class="steps-features">
                   <div class="feature-item">
 
-                    <span>🔍 Investigación de mercado → Identificamos tendencias y oportunidades.</span>
+                    <span>Abre la ficha oficial de PagMe en Google Play.</span>
                   </div>
                   <div class="feature-item">
 
-                    <span>📊 Análisis de datos → Estudiamos la información clave para definir la estrategia.</span>
+                    <span>Revisa los detalles de la aplicación antes de instalarla.</span>
                   </div>
                   <div class="feature-item">
 
-                    <span>💬 Retroalimentación de usuarios → Recogemos insights reales para orientar el proyecto.</span>
+                    <span>Inicia PagMe desde tu teléfono una vez instalada.</span>
                   </div>
                 </div>
               </div>
@@ -401,25 +381,25 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
             <div class="steps-item">
               <div class="steps-image">
-                <img src="assets/img/steps/steps-2.webp" alt="Step 2" class="img-fluid" loading="lazy">
+                <img src="assets/img/optimized/guia-pagme-2.webp" alt="" class="img-fluid" width="900" height="600"
+                  loading="lazy" decoding="async">
               </div>
               <div class="steps-content">
                 <div class="steps-number">02</div>
-                <h3>Diseño &amp; Desarrollo</h3>
-                <p>Creamos interfaces atractivas con UI/UX modernos y desarrollamos la solución con Flutter, PHP y
-                  tecnologías de vanguardia para garantizar calidad y escalabilidad.</p>
+                <h3>Accede a tu cuenta</h3>
+                <p>Regístrate o inicia sesión con los datos de tu cuenta para acceder a tus registros.</p>
                 <div class="steps-features">
                   <div class="feature-item">
 
-                    <span>🎨 Prototipado UI/UX → Creamos interfaces atractivas y fáciles de usar.</span>
+                    <span>Usa tus credenciales de PagMe.</span>
                   </div>
                   <div class="feature-item">
 
-                    <span>⚡ Desarrollo ágil → Construimos con Flutter, PHP y tecnologías modernas.</span>
+                    <span>Si necesitas ayuda, contacta al equipo por WhatsApp.</span>
                   </div>
                   <div class="feature-item">
 
-                    <span>🔗 Integración de servicios → APIs, pagos y sistemas externos conectados.</span>
+                    <span>El periodo de prueba y sus condiciones se describen en las preguntas frecuentes.</span>
                   </div>
                 </div>
               </div>
@@ -429,25 +409,25 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
             <div class="steps-item">
               <div class="steps-image">
-                <img src="assets/img/steps/steps-3.webp" alt="Step 3" class="img-fluid" loading="lazy">
+                <img src="assets/img/optimized/guia-pagme-3.webp" alt="" class="img-fluid" width="900" height="600"
+                  loading="lazy" decoding="async">
               </div>
               <div class="steps-content">
                 <div class="steps-number">03</div>
-                <h3>Pruebas &amp; Entrega</h3>
-                <p>Realizamos pruebas de seguridad, rendimiento y usabilidad antes de lanzar el producto final,
-                  asegurando que esté listo para el mercado.</p>
+                <h3>Registra tus movimientos</h3>
+                <p>Utiliza PagMe para registrar préstamos, cobros y pagos y consultar la información cuando lo necesites.</p>
                 <div class="steps-features">
                   <div class="feature-item">
 
-                    <span>✅ Pruebas de calidad → Validamos rendimiento, seguridad y usabilidad.</span>
+                    <span>Registra la información de tus préstamos.</span>
                   </div>
                   <div class="feature-item">
 
-                    <span>🔄 Ajustes finales → Refinamos cada detalle antes de la entrega.</span>
+                    <span>Da seguimiento a los cobros y pagos registrados.</span>
                   </div>
                   <div class="feature-item">
 
-                    <span>🚀 Lanzamiento al mercado → Publicación y soporte en producción.</span>
+                    <span>Consulta los reportes disponibles en la aplicación.</span>
                   </div>
                 </div>
               </div>
@@ -463,21 +443,20 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
     <!-- Call To Action Section -->
     <section id="call-to-action" class="call-to-action section dark-background">
 
-      <img src="assets/img/bg/bg-8.webp" alt="">
+      <img src="assets/img/bg/bg-8.webp" alt="" loading="lazy">
 
       <div class="container">
 
         <div class="row" data-aos="zoom-in" data-aos-delay="100">
           <div class="col-xl-9 text-center text-xl-start">
-            <h3>Confía tus ideas a UnderPro</h3>
-            <p>Somos especialistas en desarrollo móvil. Combinamos diseño moderno y tecnología de punta para crear
-              aplicaciones como PagMe, pensadas para facilitar tu día a día.</p>
+            <h3>Organiza tus préstamos y cobros con PagMe</h3>
+            <p>Conoce la aplicación y revisa si sus herramientas se ajustan a las necesidades de tu actividad.</p>
           </div>
           <div class="col-xl-3 cta-btn-container text-center">
             <a class="cta-btn align-middle"
               href="https://play.google.com/store/apps/details?id=underpro.ecuador.pagme_underpro" target="_blank"
               rel="noopener noreferrer">
-              PagMe
+              Descargar PagMe
             </a>
           </div>
         </div>
@@ -501,8 +480,8 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Testimonios</h2>
-        <p></p>
+        <h2>Opiniones de usuarios</h2>
+        <p>Experiencias compartidas por personas que han utilizado PagMe.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -527,7 +506,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
             <div class="swiper-slide">
               <div class="testimonial-item">
-                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="">
+                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="" width="90" height="90" loading="lazy" decoding="async">
                 <h3>Jonny Coquinche</h3>
                 <h4>Usuario</h4>
                 <div class="stars">
@@ -547,7 +526,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
             <div class="swiper-slide">
               <div class="testimonial-item">
-                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="">
+                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="" width="90" height="90" loading="lazy" decoding="async">
                 <h3>Gabriela Moreno</h3>
                 <h4>Usuario</h4>
                 <div class="stars">
@@ -566,7 +545,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
             <div class="swiper-slide">
               <div class="testimonial-item">
-                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="">
+                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="" width="90" height="90" loading="lazy" decoding="async">
                 <h3>Jena Karlis</h3>
                 <h4>Usuario</h4>
                 <div class="stars">
@@ -584,7 +563,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
             <div class="swiper-slide">
               <div class="testimonial-item">
-                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="">
+                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="" width="90" height="90" loading="lazy" decoding="async">
                 <h3>Usuario de Google</h3>
                 <h4></h4>
                 <div class="stars">
@@ -603,7 +582,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
             <div class="swiper-slide">
               <div class="testimonial-item">
-                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="">
+                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="" width="90" height="90" loading="lazy" decoding="async">
                 <h3>Juan Mejía </h3>
                 <h4>usuario</h4>
                 <div class="stars">
@@ -632,7 +611,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Preguntras Frecuentes</h2>
+        <h2>Preguntas frecuentes</h2>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -702,9 +681,9 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
                 <i class="faq-icon bi bi-question-circle"></i>
                 <h3>¿Mis datos están seguros en la aplicación?</h3>
                 <div class="faq-content">
-                  <p>Sí, la seguridad de tus datos es nuestra prioridad.<br>
-                    Toda la información se almacena en servidores seguros y se transmite de forma encriptada.<br>
-                    Nunca compartimos tu información personal ni empresarial con terceros sin tu autorización.</p>
+                  <p>Consulta la <a href="politica-privacidad.html">Política de Privacidad de PagMe</a> para conocer
+                    cómo se trata la información. Evita compartir tus credenciales y contacta con el equipo si tienes
+                    dudas sobre tu cuenta.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
@@ -748,10 +727,12 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
                 nuestra aplicación PagMe.</p>
 
               <!-- Formulario -->
-              <form id="whatsappForm" class="cta-form" data-aos="fade-up" data-aos-delay="300">
+              <form id="whatsappForm" class="cta-form" action="https://wa.me/593988500896" method="get"
+                data-aos="fade-up" data-aos-delay="300">
                 <div class="input-group mb-3">
-                  <input type="text" id="mensaje" class="form-control" placeholder="Escribe tu mensaje..."
-                    aria-label="Mensaje">
+                  <label for="mensaje" class="visually-hidden">Mensaje para el equipo de PagMe</label>
+                  <input type="text" id="mensaje" name="text" class="form-control" placeholder="Escribe tu mensaje..."
+                    aria-label="Mensaje para el equipo de PagMe" maxlength="500" required>
                   <button class="btn btn-primary" type="submit" id="button-subscribe">Enviar Mensaje</button>
                 </div>
               </form>
@@ -760,7 +741,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
           </div>
           <div class="col-lg-4">
             <div class="cta-image" data-aos="zoom-out" data-aos-delay="200">
-              <img src="assets/img/cta/cta-1.webp" alt="" class="img-fluid">
+              <img src="assets/img/cta/cta-1.webp" alt="" class="img-fluid" loading="lazy">
             </div>
           </div>
         </div>
@@ -775,7 +756,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Contactos</h2>
+        <h2>Contacto</h2>
 
       </div><!-- End Section Title -->
 
@@ -798,7 +779,8 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
                 <i class="bi bi-telephone flex-shrink-0"></i>
                 <div>
                   <h3>WhatsApp</h3>
-                  <p>+593 98 850 0896</p>
+                  <p><a href="https://wa.me/593988500896" target="_blank"
+                      rel="noopener noreferrer">+593 98 850 0896</a></p>
                 </div>
               </div><!-- End Info Item -->
 
@@ -806,14 +788,14 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
                 <i class="bi bi-envelope flex-shrink-0"></i>
                 <div>
                   <h3>Email</h3>
-                  <p>freddycalderon1990@gmail.com</p>
+                  <p><a href="mailto:freddycalderon1990@gmail.com">freddycalderon1990@gmail.com</a></p>
                 </div>
               </div><!-- End Info Item -->
 
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d398.445339826875!2d-78.506740!3d-0.208577!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMTInMzAuOSJTIDc4wrAzMCcyNC4zIlc!5e0!3m2!1ses!2sec!4v1726505000000!5m2!1ses!2sec"
                 width="100%" height="270" style="border:0;" allowfullscreen="" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
+                referrerpolicy="no-referrer-when-downgrade" title="Mapa de ubicación de PagMe en Quito, Ecuador">
               </iframe>
 
             </div>
@@ -852,7 +834,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
                   <div class="error-message"></div>
                   <div class="sent-message">Tu mensaje ha sido enviado. </div>
 
-                  <button type="submit">Enviar</button>
+                  <button type="submit">Enviar mensaje</button>
                 </div>
 
               </div>
@@ -873,40 +855,40 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
     <div class="container footer-top">
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
-          <a href="index.php" class="d-flex align-items-center">
-            <span class="sitename">UnderPro</span>
+          <a href="index.php" class="d-flex align-items-center" aria-label="PagMe, inicio">
+            <span class="sitename">PagMe</span>
           </a>
           <div class="footer-contact pt-3">
+            <p>Una aplicación de UnderPro</p>
             <p>Ecuador</p>
             <p>Quito</p>
-            <p class="mt-3"><strong>WhatsApp:</strong> <span>+593 98 850 0896</span></p>
-            <p><strong>Email:</strong> <span>freddycalderon1990@gmail.com</span></p>
+            <p class="mt-3"><strong>WhatsApp:</strong> <a href="https://wa.me/593988500896" target="_blank"
+                rel="noopener noreferrer">+593 98 850 0896</a></p>
+            <p><strong>Email:</strong> <a href="mailto:freddycalderon1990@gmail.com">freddycalderon1990@gmail.com</a></p>
           </div>
         </div>
 
         <div class="col-lg-4 col-md-6 footer-links">
-          <h4>Links</h4>
+          <h4>Explora PagMe</h4>
           <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Inicio</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Acerca de</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Servicios</a></li>
-
+            <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <a href="#hero">Inicio</a></li>
+            <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <a href="#about">Conoce PagMe</a></li>
+            <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <a href="#services">Funciones</a></li>
+            <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <a href="#pricing">Planes</a></li>
+            <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <a href="politica-privacidad.html">Privacidad</a></li>
           </ul>
         </div>
 
 
 
         <div class="col-lg-4 col-md-12">
-          <h4>Redes </h4>
-          <p></p>
+          <h4>Sigue a PagMe</h4>
+          <p>Visita nuestras redes y conoce más sobre la aplicación.</p>
           <div class="social-links d-flex">
-            <a href="https://www.youtube.com/@TuCanal" target="_blank">
-              <i class="bi bi-youtube"></i>
+            <a href="https://www.facebook.com/profile.php?id=100083172296571" target="_blank"
+              rel="noopener noreferrer" aria-label="PagMe en Facebook">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
             </a>
-            <a href=""><i class="bi bi-twitter-x"></i></a>
-            <a href="https://www.facebook.com/profile.php?id=100083172296571"><i class="bi bi-facebook"></i></a>
-            <a href=""><i class="bi bi-instagram"></i></a>
-            <a href=""><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
 
@@ -915,7 +897,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
 
     <div class="container copyright text-center mt-4">
       <footer class="credits">
-        <p>© 2025 <strong>UnderPro - PagMe</strong>. Todos los derechos reservados.</p>
+        <p>© <?= date('Y') ?> <strong>PagMe · UnderPro</strong>. Todos los derechos reservados.</p>
       </footer>
       <div class="credits">
         <!-- All the links in the footer should remain intact. -->
@@ -929,8 +911,8 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
+  <a href="#header" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"
+    aria-label="Volver arriba"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
   <!-- Preloader -->
   <div id="preloader"></div>
@@ -948,35 +930,7 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-  <script>
-    function enviarWhatsApp(plan) {
-      const phone = "593988500896"; // tu número en formato internacional
-      const mensaje = `Hola, quiero obtener el ${plan} de PagMe - mi Código de empresa es....`;
-      const url = `https://wa.me/${phone}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, "_blank"); // abre WhatsApp en nueva pestaña
-    }
 
-
-
-    document.getElementById("whatsappForm").addEventListener("submit", function (e) {
-      e.preventDefault(); // Evita que recargue la página
-
-      let mensaje = document.getElementById("mensaje").value.trim();
-      if (mensaje === "") {
-        alert("Por favor escribe un mensaje antes de enviar.");
-        return;
-      }
-
-      // Número de WhatsApp con código de país (Ecuador = +593)
-      let numero = "593988500896";
-
-      // Construimos el enlace de WhatsApp
-      let url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
-
-      // Abrir WhatsApp en nueva pestaña
-      window.open(url, "_blank");
-    });
-  </script>
 
 
 </body>
