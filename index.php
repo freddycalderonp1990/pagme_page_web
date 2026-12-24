@@ -6,6 +6,7 @@ if (empty($_SESSION['contact_csrf_token'])) {
 }
 
 $contactCsrfToken = $_SESSION['contact_csrf_token'];
+$pagmeReviews = require __DIR__ . '/includes/google-play-reviews.php';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -481,125 +482,63 @@ $contactCsrfToken = $_SESSION['contact_csrf_token'];
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Opiniones de usuarios</h2>
-        <p>Experiencias compartidas por personas que han utilizado PagMe.</p>
+        <p>Reseñas de Google Play compartidas por usuarios. Algunas describen versiones anteriores de PagMe.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <details class="review-archive">
+          <summary>
+            <span>Ver las <?= count($pagmeReviews) ?> reseñas compartidas</span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </summary>
 
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              }
-            }
-          </script>
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="" width="90" height="90" loading="lazy" decoding="async">
-                <h3>Jonny Coquinche</h3>
-                <h4>Usuario</h4>
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          <div class="review-grid">
+            <?php foreach ($pagmeReviews as $review): ?>
+              <article class="review-card">
+                <div class="review-card-header">
+                  <span class="review-card-source" aria-hidden="true">
+                    <i class="bi bi-google-play"></i>
+                  </span>
+                  <div>
+                    <h3><?= htmlspecialchars($review['name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></h3>
+                    <p>
+                      <?= htmlspecialchars($review['date'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                      · Google Play
+                      <?php if (!empty($review['updated'])): ?> · Actualizada<?php endif; ?>
+                    </p>
+                  </div>
                 </div>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Genial, se lo recomiendo, una aplicación muy fácil de usar, sobre todo muy útil, me funciona al
-                    100%, puedo llevar el control de mis préstamos fácil y sencillo... Lo mejor de todo es que es gratis
-                    y para ganar más días solo se tiene que mirar algunas publicidades de unos segundos... Una
-                    aplicación que le facilitará la vida</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="" width="90" height="90" loading="lazy" decoding="async">
-                <h3>Gabriela Moreno</h3>
-                <h4>Usuario</h4>
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>A sido la mejor herramienta de mi empresa, sin duda alguna se adapta a todas mis necesidades,
-                    tomando en cuenta que he probado muchas appss similares y ninguna me había facilitado el trabajo
-                    como esta app, la recomiendo al 100%</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="" width="90" height="90" loading="lazy" decoding="async">
-                <h3>Jena Karlis</h3>
-                <h4>Usuario</h4>
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Probé varias aplicaciones y esta tiene una interfaz de usuario muy amigable y en general tiene
-                    opciones de consulta y reporte muy útiles.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="" width="90" height="90" loading="lazy" decoding="async">
-                <h3>Usuario de Google</h3>
-                <h4></h4>
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Muy buena aplicacion. Ayuda mucho en la facilidad de los cobros, nos muestra los pagos del dia,
-                    y las ganancian q obtenemos. Cada dia para asi tener en cuenta cuanto recibimo diarios.. Muy
-                    buena.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/person/usuario.png" class="testimonial-img" alt="" width="90" height="90" loading="lazy" decoding="async">
-                <h3>Juan Mejía </h3>
-                <h4>usuario</h4>
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Excelente aplicación tiene todo lo que necesito para mi trabajo y los administradores te ayudan
-                    a resolver cualquier inconveniente e inquietudes que tienes 100% recomendable.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-
+                <blockquote>
+                  <?= htmlspecialchars($review['text'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                </blockquote>
+                <?php if (!empty($review['translation'])): ?>
+                  <p class="review-translation">
+                    <?= htmlspecialchars($review['translation'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                  </p>
+                <?php endif; ?>
+              </article>
+            <?php endforeach; ?>
           </div>
-          <div class="swiper-pagination"></div>
+        </details>
+
+        <div class="testimonial-feedback" aria-labelledby="testimonial-feedback-title">
+          <h3 id="testimonial-feedback-title">¿Ya usas PagMe?</h3>
+          <p>
+            Comparte una opinión honesta sobre tu experiencia. Solo publicaremos tu comentario o una foto
+            si nos das autorización expresa. No incluyas nombres, deudas ni información privada de otras personas.
+          </p>
+          <div class="testimonial-feedback-actions">
+            <a href="https://play.google.com/store/apps/details?id=underpro.ecuador.pagme_underpro"
+              target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-google-play" aria-hidden="true"></i>
+              Ver opiniones en Google Play
+            </a>
+            <a href="https://wa.me/593988500896?text=Hola%2C%20uso%20PagMe%20y%20quisiera%20compartir%20mi%20opini%C3%B3n.%20%C2%BFC%C3%B3mo%20puedo%20enviarla%20para%20que%20la%20revisen%3F"
+              target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i>
+              Compartir mi experiencia
+            </a>
+          </div>
         </div>
 
       </div>
